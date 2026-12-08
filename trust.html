@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust and security — ClearFend</title>
+<meta name="description" content="What ClearFend does today to protect customer data, and what is planned and not in place. ClearFend is in private preview on a development environment: there is no production environment, no outside audit and no certification yet.">
+<meta name="theme-color" content="#080b12">
+<link rel="canonical" href="https://clearfend.com/trust.html">
+<meta property="og:site_name" content="ClearFend">
+<meta property="og:title" content="Trust and security — ClearFend">
+<meta property="og:description" content="What is in place today to protect customer data, and what is planned. Private preview on a development environment; no production environment, outside audit or certification yet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clearfend.com/trust.html">
+<meta property="og:image" content="https://clearfend.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClearFend logo and the line: Know if you're secure. Fix what matters. Prove it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trust and security — ClearFend">
+<meta name="twitter:description" content="What is in place today to protect customer data, and what is planned. Private preview; no production environment, outside audit or certification yet.">
+<meta name="twitter:image" content="https://clearfend.com/og.png">
+<meta name="twitter:image:alt" content="ClearFend logo and the line: Know if you're secure. Fix what matters. Prove it.">
+<!-- Inlined so the page makes no extra request; identical mark to favicon.svg in the repo. -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20x='0.5'%20y='0.5'%20width='63'%20height='63'%20rx='14.5'%20fill='%230e131e'%20stroke='%23ffffff'%20stroke-opacity='0.12'/%3E%3Cpath%20d='M33.2%2041.2%20A13%2013%200%201%201%2033.2%2022.8'%20fill='none'%20stroke='%23eaf0fa'%20stroke-width='7'%20stroke-linecap='round'/%3E%3Cpath%20d='M41%2044%20V20%20H53%20M41%2032%20H50'%20fill='none'%20stroke='%232de1c6'%20stroke-width='7'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   ClearFend trust page. Same dark tokens as the home page (index.html).
+   This page loads nothing from any other host: no script, no web font, no
+   image, no tracker. The font stack falls back to the reader's system fonts.
+   Every statement is taken from the product's security model as built
+   (app/docs/agent/knowledge/security-model.md, re-checked 2026-12-06).
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#080b12; --s1:#0e131e; --s2:#141b29; --s3:#1a2233;
+  --border:rgba(255,255,255,.07); --border-2:rgba(255,255,255,.12);
+  --text:#eaf0fa; --muted:#93a0b5; --faint:#808c9e; --on-accent:#04120f;
+  --accent:#2de1c6; --accent-strong:#5defd3; --accent-deep:#12a594;
+  --accent-weak:rgba(45,225,198,.10); --accent-line:rgba(45,225,198,.45); --accent-glow:rgba(45,225,198,.18);
+  --accent-text:#5defd3;
+  --info:#5b8def; --info-text:#8fb2f4; --high-text:#ffbe7f;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --display:'Sora','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:14px; --r-sm:10px; --pill:999px;
+  --max:1080px;
+  --fs-xs:12px; --fs-sm:13.5px; --fs-base:15px; --fs-md:17px; --fs-lg:20px;
+  --fs-h1:clamp(2.1rem,4.6vw,3.4rem); --fs-h2:clamp(1.45rem,2.6vw,1.9rem);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:var(--fs-base);line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+  background-image:radial-gradient(1100px 620px at 82% -8%,rgba(45,225,198,.09),transparent 62%),radial-gradient(760px 520px at -6% 32%,rgba(91,141,239,.05),transparent 60%);
+  background-attachment:fixed;background-repeat:no-repeat}
+a{color:var(--accent-text);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+p a,li a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance;color:var(--text)}
+h1{font-size:var(--fs-h1);line-height:1.06;font-weight:800;letter-spacing:-.03em}
+h2{font-size:var(--fs-h2);line-height:1.15;font-weight:700}
+h3{font-size:16px;line-height:1.35;font-weight:600}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--accent);color:var(--on-accent);padding:10px 14px;border-radius:8px;font-weight:700}
+.skip:focus{left:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 18px}}
+.ic{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:var(--r-sm);font:700 14.5px/1 var(--font);padding:14px 20px;border:1px solid transparent;white-space:nowrap;text-decoration:none}
+.btn:hover{text-decoration:none}
+.btn.primary{background:linear-gradient(180deg,var(--accent-strong),var(--accent-deep));color:var(--on-accent);box-shadow:0 0 0 1px var(--accent-line),0 10px 30px -12px var(--accent-glow)}
+.btn.ghost{background:var(--s2);border-color:var(--border-2);color:var(--text)}
+.btn.ghost:hover{border-color:var(--accent-line);color:var(--accent-strong)}
+
+header.site{position:sticky;top:0;z-index:80;background:rgba(8,11,18,.92);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;gap:20px;min-height:70px}
+.brand-link{display:inline-flex;align-items:center;gap:9px;text-decoration:none;flex:0 0 auto}
+.brand-link:hover{text-decoration:none}
+.mark{width:28px;height:28px;flex:0 0 auto}
+.wordmark{font:700 21px/1 var(--display);letter-spacing:-.03em;white-space:nowrap}
+.wordmark .c{color:var(--text)} .wordmark .f{color:var(--accent)}
+nav.primary{display:flex;align-items:center;gap:2px;margin-left:14px}
+nav.primary a{font:600 14px/1 var(--font);color:var(--muted);padding:10px 13px;border-radius:8px;text-decoration:none}
+nav.primary a:hover{color:var(--text);background:var(--s2)}
+nav.primary a[aria-current="page"]{color:var(--text)}
+.nav-right{margin-left:auto}
+@media (max-width:860px){nav.primary{display:none}}
+@media (max-width:420px){.nav-right .btn{padding:12px 14px;font-size:13.5px}}
+
+.hero{padding:64px 0 40px}
+@media (max-width:760px){.hero{padding:44px 0 28px}}
+.crumb{font-size:var(--fs-sm);color:var(--faint);margin-bottom:18px}
+.crumb a{color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:9px;width:fit-content;font:700 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent-text);background:var(--accent-weak);border:1px solid var(--accent-line);padding:8px 13px;border-radius:var(--pill)}
+.pill::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero h1{margin-top:18px;max-width:20ch}
+.hero .lead{color:var(--muted);font-size:var(--fs-md);line-height:1.62;max-width:62ch;margin-top:18px}
+.status{margin-top:30px;padding:22px 24px;border-radius:var(--r);background:var(--s2);border:1px solid var(--border-2);border-left:3px solid var(--high-text)}
+.status h2{font-size:var(--fs-lg)}
+.status ul{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;color:var(--muted)}
+@media (max-width:760px){.status ul{grid-template-columns:1fr}}
+.status li{display:grid;grid-template-columns:18px 1fr;gap:10px;line-height:1.55}
+.status li .ic{width:16px;height:16px;color:var(--high-text);margin-top:4px}
+.status li b{color:var(--text);font-weight:600}
+.status .when{margin-top:14px;font-size:var(--fs-sm);color:var(--faint)}
+
+section.block{padding:44px 0}
+@media (max-width:760px){section.block{padding:32px 0}}
+.block.alt{background:var(--s1);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.eyebrow{font:700 var(--fs-xs)/1.3 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-text);display:inline-flex;align-items:center;gap:9px}
+.eyebrow::before{content:'';width:22px;height:1px;background:var(--accent-line)}
+.eyebrow.later{color:var(--info-text)}
+.eyebrow.later::before{background:rgba(91,141,239,.5)}
+.block h2{margin-top:12px}
+.block .intro{color:var(--muted);max-width:66ch;margin-top:10px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+@media (max-width:820px){.items{grid-template-columns:1fr}}
+.item{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:18px 20px;border-radius:var(--r);background:var(--s2);border:1px solid var(--border);min-width:0}
+.block.alt .item{background:var(--bg)}
+.item .ic{color:var(--accent);margin-top:2px}
+.item.later .ic{color:var(--info-text)}
+.item p{font-size:14px;color:var(--muted);line-height:1.6;margin-top:5px}
+.item .limit{color:var(--faint)}
+.item .limit b{color:var(--muted);font-weight:600}
+.plain{margin-top:22px;display:grid;gap:12px;max-width:74ch;color:var(--muted)}
+.plain b{color:var(--text);font-weight:600}
+
+footer{border-top:1px solid var(--border);background:var(--s1);padding:36px 0 30px;margin-top:24px}
+.flinks{display:flex;gap:8px 22px;flex-wrap:wrap;margin-bottom:18px}
+.flinks a{font-size:var(--fs-sm);color:var(--muted);min-height:30px;display:inline-flex;align-items:center}
+.flinks a:hover{color:var(--accent-strong)}
+.fbot{display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--faint);padding-top:18px;border-top:1px solid var(--border)}
+.mono{font-family:var(--mono)}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand-link" href="index.html" aria-label="ClearFend home">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="63" height="63" rx="14.5" fill="#0e131e" stroke="#ffffff" stroke-opacity="0.12"/><path d="M33.2 41.2 A13 13 0 1 1 33.2 22.8" fill="none" stroke="#eaf0fa" stroke-width="7" stroke-linecap="round"/><path d="M41 44 V20 H53 M41 32 H50" fill="none" stroke="#2de1c6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="wordmark"><span class="c">Clear</span><span class="f">Fend</span></span>
+      </a>
+      <nav class="primary" aria-label="Primary">
+        <a href="index.html#today">What works today</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="trust.html" aria-current="page">Trust</a>
+        <a href="glossary.html">Glossary</a>
+      </nav>
+      <div class="nav-right">
+        <a class="btn primary" href="index.html#waitlist">Become a design partner</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">ClearFend</a> &middot; Trust and security</p>
+      <span class="pill">Private preview</span>
+      <h1>What we do to protect customer data, and what we have not done yet.</h1>
+      <p class="lead">This page is written from the product&rsquo;s own security model, as built. It separates what is in place today from what is planned. Where something is missing, it says so.</p>
+
+      <div class="status" id="status">
+        <h2>Where we are today</h2>
+        <ul>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span><b>Private preview.</b> ClearFend is not generally available. We are taking a small number of design partners.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span><b>A development environment.</b> The preview runs in development mode, behind an access gate, and holds sample data only.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span><b>No production environment yet.</b> The development environment is the only one. Several of the gaps listed below wait on it.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span><b>No outside audit, and no certification.</b> Nobody outside ClearFend has audited or tested the service. We hold no security certification and claim none.</span></li>
+        </ul>
+        <p class="when">Last checked against the security model on 7 December 2026. We will change this page when any of these facts change.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="in-place">
+    <div class="wrap">
+      <span class="eyebrow">In place today</span>
+      <h2>What the product does now to protect customer data</h2>
+      <p class="intro">Each of these is built and checked in the product&rsquo;s code and tests. None of it has been verified by anyone outside ClearFend.</p>
+      <div class="items">
+        <div class="item">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><h3>Each customer&rsquo;s data is fenced off inside the database</h3>
+          <p>Every table that holds customer data carries a rule, enforced by the database itself, that returns only the rows belonging to the customer making the request. A request with no customer set gets nothing back. The fence does not depend on each screen remembering to filter.</p></div>
+        </div>
+        <div class="item">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><h3>That fence is tested on every build</h3>
+          <p>Automated tests try to read and change one customer&rsquo;s records while signed in as another, across each part of the product, and try to forge the step that sets which customer a request belongs to. These tests run on every build.</p></div>
+        </div>
+        <div class="item">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><h3>The application cannot switch the fence off</h3>
+          <p>The application reaches the database through one account, and that account has no power to bypass the rules above. The database accepts connections only from a private network.</p></div>
+        </div>
+        <div class="item">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><h3>An audit trail that can only be added to</h3>
+          <p>Changes made through the product are written to a log. The application can add entries but cannot edit or delete them, and each entry is sealed to the one before it, so an edit or a deletion would show.</p>
+          <p class="limit"><b>Limit:</b> the seal uses a key that ClearFend holds. See &ldquo;planned&rdquo; below.</p></div>
+        </div>
+        <div class="item">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><h3>Uploaded files are checked before anyone can open them</h3>
+          <p>A file is limited to 25 MB and to a short list of document types, and its real contents must match its stated type. It is held in quarantine and scanned; only a file that scans clean is released. Files are read back through the application with a single-use pass that expires quickly. There is never a public link to a file.</p>
+          <p class="limit"><b>Limit:</b> on the preview the scan is a basic signature check.</p></div>
+        </div>
+        <div class="item">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><h3>Keys found in your code are masked</h3>
+          <p>When the code check finds a key or password in a repository, it keeps only a masked preview and a fingerprint of it. The raw value is not stored and not shown.</p></div>
+        </div>
+        <div class="item">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><h3>AI features are off until a workspace turns them on</h3>
+          <p>With them off, nothing from that workspace is sent to an outside AI model. With them on, the text of a request goes to the model provider, after known shapes of email addresses, keys and tokens are scrubbed from it. The assistant has no tools: it can explain and draft, and every request to act is refused. Each AI call is recorded in the audit trail, without the text of the prompt.</p></div>
+        </div>
+        <div class="item">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><h3>Outside-in testing has its own guard rails</h3>
+          <p>The scanner connects only to public internet addresses, never to internal ones, and re-checks every redirect. Deeper tests run only on a site whose ownership has been proven, and only after a recorded approval. Refused tests are logged too.</p></div>
+        </div>
+        <div class="item">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><h3>Vendor links and intake tokens are stored only as hashes</h3>
+          <p>The link you send a vendor, and the tokens your tools use to send alerts, are long random secrets. We keep only a scrambled form of each, and their use is rate-limited.</p></div>
+        </div>
+        <div class="item">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><h3>Our own secrets stay out of the code</h3>
+          <p>The passwords and keys the service needs are held in a managed secret store. Every build scans the code for secrets committed by mistake, and the service refuses to start if a required secret is missing or is a placeholder.</p></div>
+        </div>
+        <div class="item">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><h3>Every build checks our own code</h3>
+          <p>Each build runs a static analysis scan, a scan for leaked secrets, and an audit of the software we depend on. A high or critical advisory in that audit fails the build.</p></div>
+        </div>
+        <div class="item">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><h3>Hosting</h3>
+          <p>The preview runs on Microsoft Azure. The web app and the API are not exposed directly; they sit behind an edge that adds standard security headers. The console runs no inline script and loads script only from itself.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="planned">
+    <div class="wrap">
+      <span class="eyebrow later">Planned &mdash; not in place</span>
+      <h2>What is missing today</h2>
+      <p class="intro">These are the main gaps. Most are planned work, and each entry says which. We give no dates we cannot keep.</p>
+      <div class="items">
+        <div class="item later">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><h3>A production environment</h3>
+          <p>Planned. Today there is only the development environment described above.</p></div>
+        </div>
+        <div class="item later">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><h3>Production sign-in</h3>
+          <p>Planned. The preview uses a simplified development sign-in behind its access gate. Sign-in with verified tokens is written, but the preview does not rely on it. Multi-factor sign-in and hardened sessions are not built.</p></div>
+        </div>
+        <div class="item later">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><h3>A tested backup and restore</h3>
+          <p>Planned. No restore has been tested yet.</p></div>
+        </div>
+        <div class="item later">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><h3>An outside audit and an outside security test</h3>
+          <p>Not done. Neither has happened, and none is booked. We will say here when they have.</p></div>
+        </div>
+        <div class="item later">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><h3>Independent proof of the audit trail</h3>
+          <p>Planned. Today the log&rsquo;s seal uses a key that ClearFend holds, so someone holding that key could rewrite it. There is no outside anchor yet.</p></div>
+        </div>
+        <div class="item later">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><h3>A second lock on the most sensitive records</h3>
+          <p>Planned. Encrypting those records under a separate key for each customer is designed but not built.</p></div>
+        </div>
+        <div class="item later">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><h3>A lasting store for credentials to your systems</h3>
+          <p>Planned. The current store keeps nothing after a restart and is not finished.</p></div>
+        </div>
+        <div class="item later">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><h3>Stronger scanning of uploaded files</h3>
+          <p>Planned for production: scanning by the cloud provider&rsquo;s malware service, in place of the basic signature check the preview uses.</p></div>
+        </div>
+        <div class="item later">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><h3>Rate limits for each customer</h3>
+          <p>Planned. Today most request limits are shared by everyone. Vendor links and alert intake already have their own.</p></div>
+        </div>
+        <div class="item later">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><h3>One database safeguard on the preview</h3>
+          <p>Planned. One of the two locks on the step that sets which customer a request belongs to does not apply on the managed database service the preview uses. The other lock, and the fence itself, do apply.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="not-said">
+    <div class="wrap">
+      <span class="eyebrow">Plainly</span>
+      <h2>What this page does not claim, and how to reach us</h2>
+      <div class="plain">
+        <p><b>Encryption.</b> We make no statement here about encryption of stored data or of data on its way to us. We will, once it has been checked on a production environment.</p>
+        <p><b>Standards.</b> We claim no certification and no compliance with any standard.</p>
+        <p><b>The form on this site.</b> The details you send through the form on the home page go to ClearFend&rsquo;s own sign-up service. We use them only to reply to you about ClearFend. To have them deleted, email <a href="mailto:admin@clearfend.com?subject=Delete%20my%20details">admin@clearfend.com</a>.</p>
+        <p><b>Reporting a security problem.</b> Email <a href="mailto:admin@clearfend.com?subject=Security%20report">admin@clearfend.com</a>. The same address is in our <a href=".well-known/security.txt">security.txt</a> file.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#today">What works today</a>
+      <a href="index.html#design-partner">Design-partner program</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="mailto:admin@clearfend.com">Contact</a>
+    </div>
+    <div class="fbot">
+      <span>&copy; 2026 ClearFend. In private preview &mdash; no fabricated customers, logos, or metrics on this page.</span>
+      <span class="mono">Reads and recommends &middot; a person approves.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

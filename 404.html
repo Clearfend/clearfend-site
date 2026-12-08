@@ -86,6 +86,8 @@
   }
   @media (max-width:520px){.nav-right .btn{padding:10px 12px}}
   footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--s1)}
+  .nav-right .cta-s{display:none}
+  @media (max-width:520px){.nav-right .cta-l{display:none}.nav-right .cta-s{display:inline}}
   .fgrid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:24px;margin-bottom:28px}
   @media (max-width:900px){.fgrid{grid-template-columns:repeat(2,1fr)}.fgrid .fbrand{grid-column:1 / -1}}
   .fbrand p{font-size:var(--fs-sm);color:var(--muted);margin-top:10px;max-width:36ch}
@@ -171,19 +173,18 @@
 </svg>
 <div class="util" role="region" aria-label="Utility links">
     <div class="wrap">
-      <span class="tag">Security and compliance for companies without a security team</span>
+      <span class="tag">A security program in a box for companies with no security team</span>
       <span class="links">
-        <a href="https://dev.clearfend.com/login"><svg class="ic" aria-hidden="true"><use href="#i-login"/></svg>Sign in (preview)</a>
-        <a href="/index.html#incident-report"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Experiencing an incident?</a>
+        <a href="/trust.html"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Private preview: what is in place, and what is not</a>
       </span>
     </div>
 </div>
 <header class="site" id="siteHeader">
   <div class="wrap navbar">
     <a class="brand-link" href="/" aria-label="ClearFend home"><svg class="brand" viewBox="0 0 111 28" width="111" height="28" aria-hidden="true" focusable="false"><text x="0" y="21.5" font-family="Sora, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="600" font-size="22" letter-spacing="-0.55"><tspan fill="#0f1b2e">Clear</tspan><tspan fill="#0f9a8a">Fend</tspan></text></svg></a>
-    <nav class="sub" id="subNav" aria-label="Primary"><ul><li><a href="/index.html#console">Platform</a></li><li><a href="/index.html#modules">Solutions</a></li><li><a href="/index.html#pricing">Pricing</a></li><li><a href="/glossary.html">Resources</a></li><li><a href="/index.html#partners">Customers</a></li><li><a href="/index.html#about">Company</a></li></ul></nav>
+    <nav class="sub" id="subNav" aria-label="Primary"><ul><li><a href="/index.html#today">What works today</a></li><li><a href="/index.html#offerings">What you get</a></li><li><a href="/index.html#pricing">Pricing</a></li><li><a href="/index.html#partners">For advisers</a></li><li><a href="/glossary.html">Glossary</a></li><li><a href="/trust.html">Trust</a></li></ul></nav>
     <div class="nav-right">
-      <a class="btn primary" href="/index.html#demo-request">Get a demo</a>
+      <a class="btn primary" href="/index.html#waitlist" aria-label="Become a design partner"><span class="cta-l">Become a design partner</span><span class="cta-s">Apply</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="subNav" aria-label="Open menu" id="menuBtn"><svg class="ic bars" aria-hidden="true"><use href="#i-bars"/></svg><svg class="ic x" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
   </div>
@@ -204,13 +205,13 @@
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div class="fbrand"><a class="brand-link" href="/" aria-label="ClearFend home"><svg class="brand" viewBox="0 0 111 28" width="111" height="28" aria-hidden="true" focusable="false"><text x="0" y="21.5" font-family="Sora, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="600" font-size="22" letter-spacing="-0.55"><tspan fill="#0f1b2e">Clear</tspan><tspan fill="#0f9a8a">Fend</tspan></text></svg></a><p>Security and compliance for companies without a security team.</p></div>
-      <div><p class="fh">Platform</p><ul><li><a href="/index.html#console">The Confidence Console</a></li><li><a href="/index.html#estate">Estate</a></li><li><a href="/index.html#modules">All modules</a></li></ul></div>
-      <div><p class="fh">Resources</p><ul><li><a href="/glossary.html">Glossary</a></li><li><a href="/index.html#trust">Trust &amp; security</a></li><li><a href="/index.html#faq">FAQ</a></li><li><a href="/index.html#pricing">Pricing</a></li></ul></div>
-      <div><p class="fh">Customers</p><ul><li><a href="/index.html#partners">Design partners</a></li><li><a href="/index.html#waitlist">Join the waitlist</a></li><li><a href="https://dev.clearfend.com/login">Sign in (preview)</a></li></ul></div>
-      <div><p class="fh">Company</p><ul><li><a href="/index.html#about">About</a></li><li><a href="/index.html#contact">Contact</a></li><li><a href="/index.html#incident-report">Experiencing an incident?</a></li></ul></div>
+      <div class="fbrand"><a class="brand-link" href="/" aria-label="ClearFend home"><svg class="brand" viewBox="0 0 111 28" width="111" height="28" aria-hidden="true" focusable="false"><text x="0" y="21.5" font-family="Sora, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="600" font-size="22" letter-spacing="-0.55"><tspan fill="#0f1b2e">Clear</tspan><tspan fill="#0f9a8a">Fend</tspan></text></svg></a><p>A security program in a box for companies with no security team. In private preview.</p></div>
+      <div><p class="fh">Product</p><ul><li><a href="/index.html#today">What works today</a></li><li><a href="/index.html#offerings">What you get</a></li><li><a href="/index.html#how">How it starts</a></li></ul></div>
+      <div><p class="fh">Resources</p><ul><li><a href="/glossary.html">Glossary</a></li><li><a href="/trust.html">Trust and security</a></li><li><a href="/index.html#faq">Questions</a></li><li><a href="/index.html#pricing">Pricing</a></li></ul></div>
+      <div><p class="fh">Program</p><ul><li><a href="/index.html#design-partner">Design-partner program</a></li><li><a href="/index.html#partners">For advisers</a></li><li><a href="/index.html#waitlist">Ask for a place</a></li></ul></div>
+      <div><p class="fh">Company</p><ul><li><a href="mailto:admin@clearfend.com">Contact</a></li></ul></div>
     </div>
-    <div class="foot"><span><b>ClearFend</b> · clearfend.com · <a href="mailto:admin@clearfend.com">admin@clearfend.com</a></span><span>Read-only. Plain English. Labelled honestly.</span></div>
+    <div class="foot"><span><b>ClearFend</b> · clearfend.com · <a href="mailto:admin@clearfend.com">admin@clearfend.com</a></span><span>Reads and recommends. Plain English. Labelled honestly.</span></div>
   </div>
 </footer>
 <script>
