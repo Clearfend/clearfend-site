@@ -151,7 +151,7 @@ footer{border-top:1px solid var(--border);background:var(--s1);padding:36px 0 30
         <a href="glossary.html">Glossary</a>
       </nav>
       <div class="nav-right">
-        <a class="btn primary" href="index.html#waitlist">Become a design partner</a>
+        <a class="btn primary" href="index.html#waitlist">Ask to be a design partner</a>
       </div>
     </div>
   </div>
@@ -169,8 +169,8 @@ footer{border-top:1px solid var(--border);background:var(--s1);padding:36px 0 30
       <div class="status" id="status">
         <h2>Where we are today</h2>
         <ul>
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span><b>Private preview.</b> ClearFend is not generally available. We are taking a small number of design partners.</span></li>
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span><b>A development environment.</b> The preview runs in development mode, behind an access gate, and holds sample data only.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span><b>Private preview.</b> ClearFend is not generally available. We are taking names for a small design-partner group, which starts once our production environment is ready.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span><b>A development environment.</b> The preview runs in development mode, behind an access gate, and holds sample data only. Real customer data will not go into it.</span></li>
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span><b>No production environment yet.</b> The development environment is the only one. Several of the gaps listed below wait on it.</span></li>
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span><b>No outside audit, and no certification.</b> Nobody outside ClearFend has audited or tested the service. We hold no security certification and claim none.</span></li>
         </ul>
@@ -183,7 +183,7 @@ footer{border-top:1px solid var(--border);background:var(--s1);padding:36px 0 30
     <div class="wrap">
       <span class="eyebrow">In place today</span>
       <h2>What the product does now to protect customer data</h2>
-      <p class="intro">Each of these is built and checked in the product&rsquo;s code and tests. None of it has been verified by anyone outside ClearFend.</p>
+      <p class="intro">Each of these is built in the product and its hosting. None of it has been verified by anyone outside ClearFend.</p>
       <div class="items">
         <div class="item">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
@@ -193,18 +193,19 @@ footer{border-top:1px solid var(--border);background:var(--s1);padding:36px 0 30
         <div class="item">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
           <div><h3>That fence is tested on every build</h3>
-          <p>Automated tests try to read and change one customer&rsquo;s records while signed in as another, across each part of the product, and try to forge the step that sets which customer a request belongs to. These tests run on every build.</p></div>
+          <p>Automated tests try to read and change one customer&rsquo;s records while signed in as another, across each part of the product, and try to forge the step that sets which customer a request belongs to. These tests run on every build, on the build system&rsquo;s own database rather than on the preview&rsquo;s.</p></div>
         </div>
         <div class="item">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
           <div><h3>The application cannot switch the fence off</h3>
-          <p>The application reaches the database through one account, and that account has no power to bypass the rules above. The database accepts connections only from a private network.</p></div>
+          <p>The application reaches the database through one account, and that account has no power to bypass the rules above. The database accepts connections only from a private network.</p>
+          <p class="limit"><b>Limit:</b> on the managed database the preview uses, one of our two safeguards on choosing the customer for a request is weaker. See &ldquo;planned&rdquo; below.</p></div>
         </div>
         <div class="item">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
           <div><h3>An audit trail that can only be added to</h3>
-          <p>Changes made through the product are written to a log. The application can add entries but cannot edit or delete them, and each entry is sealed to the one before it, so an edit or a deletion would show.</p>
-          <p class="limit"><b>Limit:</b> the seal uses a key that ClearFend holds. See &ldquo;planned&rdquo; below.</p></div>
+          <p>Almost every change made through the product is written to a log. The application can add entries but cannot edit or delete them, and each entry is sealed to the one before it, so an edit in the middle of the log would show.</p>
+          <p class="limit"><b>Limit:</b> the seal uses a key that ClearFend holds, and a request that fails is not logged. See &ldquo;planned&rdquo; below.</p></div>
         </div>
         <div class="item">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
@@ -220,7 +221,7 @@ footer{border-top:1px solid var(--border);background:var(--s1);padding:36px 0 30
         <div class="item">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
           <div><h3>AI features are off until a workspace turns them on</h3>
-          <p>With them off, nothing from that workspace is sent to an outside AI model. With them on, the text of a request goes to the model provider, after known shapes of email addresses, keys and tokens are scrubbed from it. The assistant has no tools: it can explain and draft, and every request to act is refused. Each AI call is recorded in the audit trail, without the text of the prompt.</p></div>
+          <p>With them off, nothing from that workspace is sent to an outside AI model. With them on, and a model connected, the text of a request goes to the model provider, after known shapes of email addresses, keys and tokens are scrubbed from it. The assistant has no tools: it can explain and draft, and every request to act is refused. Each AI call is recorded in the audit trail, without the text of the prompt.</p></div>
         </div>
         <div class="item">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
@@ -245,7 +246,7 @@ footer{border-top:1px solid var(--border);background:var(--s1);padding:36px 0 30
         <div class="item">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
           <div><h3>Hosting</h3>
-          <p>The preview runs on Microsoft Azure. The web app and the API are not exposed directly; they sit behind an edge that adds standard security headers. The console runs no inline script and loads script only from itself.</p></div>
+          <p>The preview runs on Microsoft Azure. The web app and the API are not exposed directly; they sit behind an edge that adds standard security headers. The console&rsquo;s content security policy lets it run only its own scripts.</p></div>
         </div>
       </div>
     </div>
@@ -265,7 +266,7 @@ footer{border-top:1px solid var(--border);background:var(--s1);padding:36px 0 30
         <div class="item later">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           <div><h3>Production sign-in</h3>
-          <p>Planned. The preview uses a simplified development sign-in behind its access gate. Sign-in with verified tokens is written, but the preview does not rely on it. Multi-factor sign-in and hardened sessions are not built.</p></div>
+          <p>Planned. The preview&rsquo;s sign-in is for development only and is not safe for customer data; that is why it holds sample data only. Sign-in with verified tokens is written, but the preview does not rely on it. Multi-factor sign-in and hardened sessions are not built.</p></div>
         </div>
         <div class="item later">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -300,12 +301,12 @@ footer{border-top:1px solid var(--border);background:var(--s1);padding:36px 0 30
         <div class="item later">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           <div><h3>Rate limits for each customer</h3>
-          <p>Planned. Today most request limits are shared by everyone. Vendor links and alert intake already have their own.</p></div>
+          <p>Planned. Today most limits are set per caller, not per customer. Vendor links and alert intake already have their own.</p></div>
         </div>
         <div class="item later">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <div><h3>One database safeguard on the preview</h3>
-          <p>Planned. One of the two locks on the step that sets which customer a request belongs to does not apply on the managed database service the preview uses. The other lock, and the fence itself, do apply.</p></div>
+          <div><h3>A safeguard the managed database weakens</h3>
+          <p>Planned. On the managed database service the preview uses, one database safeguard designed for our own servers is weaker, and nothing in the application makes up for it yet. The preview holds sample data only.</p></div>
         </div>
       </div>
     </div>
@@ -318,7 +319,7 @@ footer{border-top:1px solid var(--border);background:var(--s1);padding:36px 0 30
       <div class="plain">
         <p><b>Encryption.</b> We make no statement here about encryption of stored data or of data on its way to us. We will, once it has been checked on a production environment.</p>
         <p><b>Standards.</b> We claim no certification and no compliance with any standard.</p>
-        <p><b>The form on this site.</b> The details you send through the form on the home page go to ClearFend&rsquo;s own sign-up service. We use them only to reply to you about ClearFend. To have them deleted, email <a href="mailto:admin@clearfend.com?subject=Delete%20my%20details">admin@clearfend.com</a>.</p>
+        <p><b>The form on this site.</b> The details you send through the form on the home page go to ClearFend&rsquo;s own sign-up service. We keep these details on Microsoft Azure until you ask us to delete them, and use them only to reply to you about ClearFend. To have them deleted, email <a href="mailto:admin@clearfend.com?subject=Delete%20my%20details">admin@clearfend.com</a>.</p>
         <p><b>Reporting a security problem.</b> Email <a href="mailto:admin@clearfend.com?subject=Security%20report">admin@clearfend.com</a>. The same address is in our <a href=".well-known/security.txt">security.txt</a> file.</p>
       </div>
     </div>

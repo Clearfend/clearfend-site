@@ -142,7 +142,7 @@
    "@type": "DefinedTerm",
    "@id": "https://clearfend.com/glossary.html#connector",
    "name": "Connector",
-   "description": "A read-only link from the console to one of your systems. None is finished today: ClearFend does not yet connect to Microsoft 365, Google Workspace, Okta, your devices or your cloud, and a Microsoft 365 reader is planned. Until one lands, what the console knows comes from the outside-in check of your public sites, a repository you point it at, what your tools send to it, and your own answers.",
+   "description": "A read-only link from the console to one of your systems. None is finished today: ClearFend does not yet connect to Microsoft 365, Google Workspace, Okta, your devices or your cloud, and a Microsoft 365 reader is planned. Until one lands, what the console knows comes from the outside-in check of your public sites, a public code repository you point it at, what your tools send to it, and your own answers.",
    "url": "https://clearfend.com/glossary.html#connector",
    "inDefinedTermSet": "https://clearfend.com/glossary.html#terms"
   },
@@ -294,7 +294,7 @@
    "@type": "DefinedTerm",
    "@id": "https://clearfend.com/glossary.html#audit-trail",
    "name": "Audit trail",
-   "description": "The append-only log of every change made through the console. Each entry is chained to the one before it, so an edit or a deletion would break the chain and be detected.",
+   "description": "The append-only log of almost every change made through the console. Each entry is sealed to the one before it, so an edit in the middle of the log would show. The seal uses a key ClearFend holds; an outside anchor is planned.",
    "url": "https://clearfend.com/glossary.html#audit-trail",
    "inDefinedTermSet": "https://clearfend.com/glossary.html#terms"
   },
@@ -342,7 +342,7 @@
    "@type": "DefinedTerm",
    "@id": "https://clearfend.com/glossary.html#shadow-ai",
    "name": "Shadow AI",
-   "description": "An AI tool in use that nobody approved. ClearFend can list one only where it can see it: in a repository you scan, or in the AI-usage records your own gateway sends. It does not search your company for them.",
+   "description": "An AI tool in use that nobody approved. ClearFend can list one only where it can see it: in a repository you scan, or in the AI-usage records your own gateway sends (built against sample logs; not yet run against a live gateway). It does not search your company for them.",
    "url": "https://clearfend.com/glossary.html#shadow-ai",
    "inDefinedTermSet": "https://clearfend.com/glossary.html#terms"
   },
@@ -398,7 +398,7 @@
    "@type": "DefinedTerm",
    "@id": "https://clearfend.com/glossary.html#private-preview",
    "name": "Private preview",
-   "description": "Built, but not yet on the console’s main menu: we switch it on for a design partner on request. ClearFend as a whole is in private preview too, on a development environment; there is no production environment yet. We are taking a small number of design partners.",
+   "description": "Built, but not yet on the console’s main menu: we can switch it on when asked. ClearFend as a whole is in private preview too, on a development environment; there is no production environment yet. We are taking names for a small design-partner group.",
    "url": "https://clearfend.com/glossary.html#private-preview",
    "inDefinedTermSet": "https://clearfend.com/glossary.html#terms"
   },
@@ -422,7 +422,7 @@
    "@type": "DefinedTerm",
    "@id": "https://clearfend.com/glossary.html#design-partner",
    "name": "Design partner",
-   "description": "A company that uses ClearFend during private preview, on its own public sites, a repository and a vendor list, with a direct line to the founder. In return we ask for honest feedback. We are taking a small number now.",
+   "description": "A company in our planned design-partner program, which starts once our production environment is ready. It would use ClearFend on its own public sites, one public code repository and a vendor list, with a direct line to the founder. In return we ask for honest feedback. We are taking names now.",
    "url": "https://clearfend.com/glossary.html#design-partner",
    "inDefinedTermSet": "https://clearfend.com/glossary.html#terms"
   },
@@ -657,7 +657,7 @@
     <a class="brand-link" href="index.html" aria-label="ClearFend home"><svg class="brand" viewBox="0 0 111 28" width="111" height="28" aria-hidden="true" focusable="false"><text x="0" y="21.5" font-family="Sora, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="600" font-size="22" letter-spacing="-0.55"><tspan fill="#0f1b2e">Clear</tspan><tspan fill="#0f9a8a">Fend</tspan></text></svg></a>
     <nav class="sub" id="subNav" aria-label="Primary"><ul><li><a href="index.html#today">What works today</a></li><li><a href="index.html#offerings">What you get</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="index.html#partners">For advisers</a></li><li><a href="glossary.html" aria-current="page">Glossary</a></li><li><a href="trust.html">Trust</a></li></ul></nav>
     <div class="nav-right">
-      <a class="btn primary" href="index.html#waitlist" aria-label="Become a design partner"><span class="cta-l">Become a design partner</span><span class="cta-s">Apply</span></a>
+      <a class="btn primary" href="index.html#waitlist" aria-label="Ask to be a design partner"><span class="cta-l">Ask to be a design partner</span><span class="cta-s">Ask</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="subNav" aria-label="Open menu" id="menuBtn"><svg class="ic bars" aria-hidden="true"><use href="#i-bars"/></svg><svg class="ic x" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
   </div>
@@ -714,7 +714,7 @@
           <div class="term" id="crown-jewel"><dt>Crown jewel <a class="anchor" href="#crown-jewel">#</a></dt><dd>A place where data or keys live: a database, a storage bucket, a cloud account, an admin identity. Crown jewels are what attack paths aim at, and anything that reaches one is treated as at least high severity.</dd></div>
           <div class="term" id="choke-point"><dt>Choke point <a class="anchor" href="#choke-point">#</a></dt><dd>A node that most attack paths pass through on the way to a crown jewel. Fixing a choke point cuts many paths at once, so those fixes rise in the queue.</dd></div>
           <div class="term" id="exposure"><dt>Exposure <a class="anchor" href="#exposure">#</a></dt><dd>The plain word for the question the graph answers: what can an attacker reach? The Estate view is the estate graph, and the Fix Queue is ranked by it.</dd></div>
-          <div class="term" id="connector"><dt>Connector <a class="anchor" href="#connector">#</a></dt><dd>A read-only link from the console to one of your systems. None is finished today: ClearFend does not yet connect to Microsoft 365, Google Workspace, Okta, your devices or your cloud, and a Microsoft 365 reader is <a href="#planned">planned</a>. Until one lands, what the console knows comes from the outside-in check of your public sites, a repository you point it at, what your tools send to it, and <a href="#declaration">your own answers</a>.</dd></div>
+          <div class="term" id="connector"><dt>Connector <a class="anchor" href="#connector">#</a></dt><dd>A read-only link from the console to one of your systems. None is finished today: ClearFend does not yet connect to Microsoft 365, Google Workspace, Okta, your devices or your cloud, and a Microsoft 365 reader is <a href="#planned">planned</a>. Until one lands, what the console knows comes from the outside-in check of your public sites, a public code repository you point it at, what your tools send to it, and <a href="#declaration">your own answers</a>.</dd></div>
           <div class="term" id="declaration"><dt>Declaration <a class="anchor" href="#declaration">#</a></dt><dd>Something a person tells the console rather than a connector reading it: which vendors you use, whether backups are tested, what AI is running. Declared inputs are labelled <b>self-declared</b> so nobody mistakes them for an observation.</dd></div>
         </dl>
       </div>
@@ -745,7 +745,7 @@
           <div class="term" id="drift"><dt>Drift <a class="anchor" href="#drift">#</a></dt><dd>When a control you attested as in place is contradicted by a live finding in your estate. The control shows as <b>drifted</b> and counts as a gap until the finding closes. No control is silently green while the estate says otherwise.</dd></div>
           <div class="term" id="readiness"><dt>Readiness <a class="anchor" href="#readiness">#</a></dt><dd>How close you are to passing an audit for a given framework, scored net of drift. It is a readiness view, not a certificate: an auditor still has to look.</dd></div>
           <div class="term" id="evidence-packet"><dt>Evidence packet <a class="anchor" href="#evidence-packet">#</a></dt><dd>An export of what was true and when: the current state of your five core controls, your open findings, and the audit trail, re-verified before it leaves. It is an evidence trail you can show a customer; signing that an outsider can verify is planned, not built.</dd></div>
-          <div class="term" id="audit-trail"><dt>Audit trail <a class="anchor" href="#audit-trail">#</a></dt><dd>The append-only log of every change made through the console. Each entry is chained to the one before it, so an edit or a deletion would break the chain and be detected.</dd></div>
+          <div class="term" id="audit-trail"><dt>Audit trail <a class="anchor" href="#audit-trail">#</a></dt><dd>The append-only log of almost every change made through the console. Each entry is sealed to the one before it, so an edit in the middle of the log would show. The seal uses a key ClearFend holds; an outside anchor is planned.</dd></div>
           <div class="term" id="stale"><dt>Stale <a class="anchor" href="#stale">#</a></dt><dd>What a control shows when its evidence has expired or nothing is checking it. Stale is never shown as green.</dd></div>
           <div class="term" id="leadership-summary"><dt>Leadership summary <a class="anchor" href="#leadership-summary">#</a></dt><dd>A printable one-pager for the board or a customer: the top risks in plain English, resolved findings, and decisions waiting on an owner. Every figure says <a href="#provenance">how it is known</a>.</dd></div>
           <div class="term" id="fix-once-prove-three-ways"><dt>Fix once, prove three ways <a class="anchor" href="#fix-once-prove-three-ways">#</a></dt><dd>One fix in your estate closes a finding, clears the drift on the control it implicated, and writes a line in the evidence packet. You never record the same thing twice.</dd></div>
@@ -757,7 +757,7 @@
         <dl>
           <div class="term" id="ai-estate"><dt>AI estate <a class="anchor" href="#ai-estate">#</a></dt><dd>Every AI system your company runs or relies on: LLM apps, copilots, agents, MCP servers, and the identities behind them. The AI Estate module, in private preview, inventories and governs them as a living program.</dd></div>
           <div class="term" id="machine-identity"><dt>Machine identity (non-human identity) <a class="anchor" href="#machine-identity">#</a></dt><dd>Anything that can act in your name without being a person: a service account, an API key, an OAuth grant, an agent&rsquo;s credential. Each one should have an owner, a scope and a rotation date. The ones that are ownerless and privileged rise to the top of the queue.</dd></div>
-          <div class="term" id="shadow-ai"><dt>Shadow AI <a class="anchor" href="#shadow-ai">#</a></dt><dd>An AI tool in use that nobody approved. ClearFend can list one only where it can see it: in a repository you scan, or in the AI-usage records your own gateway sends. It does not search your company for them.</dd></div>
+          <div class="term" id="shadow-ai"><dt>Shadow AI <a class="anchor" href="#shadow-ai">#</a></dt><dd>An AI tool in use that nobody approved. ClearFend can list one only where it can see it: in a repository you scan, or in the AI-usage records your own gateway sends (built against sample logs; not yet run against a live gateway). It does not search your company for them.</dd></div>
           <div class="term" id="mcp-server"><dt>MCP server <a class="anchor" href="#mcp-server">#</a></dt><dd>A small service that gives an AI agent access to a tool or a data source. Each one is a door into your estate and is governed like any other system.</dd></div>
           <div class="term" id="reader-only-ai"><dt>Reader-only AI <a class="anchor" href="#reader-only-ai">#</a></dt><dd>How ClearFend&rsquo;s own AI works. It can read findings and write an explanation or a runbook, with citations, but it has no tools and no path to change a number or touch a system. Every request to act is refused by design.</dd></div>
           <div class="term" id="grounded"><dt>Grounded (explanation) <a class="anchor" href="#grounded">#</a></dt><dd>An AI explanation whose severity, consequence and fix come from a maintained register, not from the model&rsquo;s imagination, with the evidence it cites listed alongside.</dd></div>
@@ -770,10 +770,10 @@
           <div class="term" id="provenance"><dt>Provenance <a class="anchor" href="#provenance">#</a></dt><dd>Where a number came from. Every figure on the console carries one of four words: <b>self-declared</b> (a person attested it), <b>observed</b> (ClearFend read it itself, for example in the outside-in check), <b>derived</b> (the console computed it from those), or <b>sample</b> (demonstration data, never yours).</dd></div>
           <div class="term" id="sample"><dt>Sample <a class="anchor" href="#sample">#</a></dt><dd>Demonstration data used to show how a screen works. It is always labelled sample and is never a customer&rsquo;s. Every illustration on this website is sample.</dd></div>
           <div class="term" id="in-the-console"><dt>In the console <a class="anchor" href="#in-the-console">#</a></dt><dd>A module on the console&rsquo;s main menu today. What a design partner gets is set out on the <a href="index.html#design-partner">home page</a>.</dd></div>
-          <div class="term" id="private-preview"><dt>Private preview <a class="anchor" href="#private-preview">#</a></dt><dd>Built, but not yet on the console&rsquo;s main menu: we switch it on for a design partner on request. ClearFend as a whole is in private preview too, on a development environment; there is no production environment yet (see the <a href="trust.html">trust page</a>). We are taking a small number of design partners.</dd></div>
+          <div class="term" id="private-preview"><dt>Private preview <a class="anchor" href="#private-preview">#</a></dt><dd>Built, but not yet on the console&rsquo;s main menu: we can switch it on when asked. ClearFend as a whole is in private preview too, on a development environment; there is no production environment yet (see the <a href="trust.html">trust page</a>). We are taking names for a small design-partner group.</dd></div>
           <div class="term" id="in-build"><dt>In build <a class="anchor" href="#in-build">#</a></dt><dd>Work under way that is not yet usable. Modules are never labelled this way; they use the three stage labels: <a href="#in-the-console">in the console</a>, <a href="#private-preview">private preview</a> and <a href="#planned">not built yet</a>.</dd></div>
           <div class="term" id="planned"><dt>Not built yet (planned) <a class="anchor" href="#planned">#</a></dt><dd>Named, but not built. The console and this site both say <b>Not built yet</b>, and nothing unbuilt is sold as if it existed.</dd></div>
-          <div class="term" id="design-partner"><dt>Design partner <a class="anchor" href="#design-partner">#</a></dt><dd>A company that uses ClearFend during private preview, on its own public sites, a repository and a vendor list, with a direct line to the founder. In return we ask for honest feedback. We are taking a small number now.</dd></div>
+          <div class="term" id="design-partner"><dt>Design partner <a class="anchor" href="#design-partner">#</a></dt><dd>A company in our planned design-partner program, which starts once our production environment is ready. It would use ClearFend on its own public sites, one public code repository and a vendor list, with a direct line to the founder. In return we ask for honest feedback. We are taking names now.</dd></div>
           <div class="term" id="read-only"><dt>Read-only <a class="anchor" href="#read-only">#</a></dt><dd>Access that can look but not change. ClearFend reads and recommends; it changes nothing in your systems.</dd></div>
           <div class="term" id="tenant"><dt>Tenant <a class="anchor" href="#tenant">#</a></dt><dd>Your company&rsquo;s own, isolated space in ClearFend. Isolation is enforced inside the database on every table, and a query with no tenant context returns nothing.</dd></div>
         </dl>
@@ -790,7 +790,7 @@
       <div class="fbrand"><a class="brand-link" href="index.html" aria-label="ClearFend home"><svg class="brand" viewBox="0 0 111 28" width="111" height="28" aria-hidden="true" focusable="false"><text x="0" y="21.5" font-family="Sora, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="600" font-size="22" letter-spacing="-0.55"><tspan fill="#0f1b2e">Clear</tspan><tspan fill="#0f9a8a">Fend</tspan></text></svg></a><p>A security program in a box for companies with no security team. In private preview.</p></div>
       <div><p class="fh">Product</p><ul><li><a href="index.html#today">What works today</a></li><li><a href="index.html#offerings">What you get</a></li><li><a href="index.html#how">How it starts</a></li></ul></div>
       <div><p class="fh">Resources</p><ul><li><a href="glossary.html">Glossary</a></li><li><a href="trust.html">Trust and security</a></li><li><a href="index.html#faq">Questions</a></li><li><a href="index.html#pricing">Pricing</a></li></ul></div>
-      <div><p class="fh">Program</p><ul><li><a href="index.html#design-partner">Design-partner program</a></li><li><a href="index.html#partners">For advisers</a></li><li><a href="index.html#waitlist">Ask for a place</a></li></ul></div>
+      <div><p class="fh">Program</p><ul><li><a href="index.html#design-partner">Design-partner program</a></li><li><a href="index.html#partners">For advisers</a></li><li><a href="index.html#waitlist">Register interest</a></li></ul></div>
       <div><p class="fh">Company</p><ul><li><a href="mailto:admin@clearfend.com">Contact</a></li></ul></div>
     </div>
     <div class="foot"><span><b>ClearFend</b> · clearfend.com · <a href="mailto:admin@clearfend.com">admin@clearfend.com</a></span><span>Reads and recommends. Plain English. Labelled honestly.</span></div>

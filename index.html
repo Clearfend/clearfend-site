@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ClearFend — A security program in a box for companies with no security team</title>
-<meta name="description" content="ClearFend is a security program in a box for companies with no security team: an outside-in check of your public sites, a starting rulebook for your industry, vendor reviews by link, one list of what to fix, and reports you can hand a customer. Automated checks, and an AI assistant that drafts. A person approves. In private preview; taking design partners.">
+<meta name="description" content="ClearFend is a security program in a box for companies with no security team: an outside-in check of your public sites, a starting rulebook for your industry, vendor reviews by link, one list of what to fix, and reports you can hand a customer. Automated checks. A person approves. In private preview; taking names for a small design-partner group.">
 <meta name="theme-color" content="#080b12">
 <link rel="canonical" href="https://clearfend.com/">
 <meta property="og:site_name" content="ClearFend">
 <meta property="og:title" content="ClearFend — A security program in a box for companies with no security team">
-<meta property="og:description" content="An outside-in check of your public sites, a starting rulebook, vendor reviews by link, one fix list, and reports you can hand a customer. It reads and recommends; a person approves. In private preview; taking design partners.">
+<meta property="og:description" content="An outside-in check of your public sites, a starting rulebook, vendor reviews by link, one fix list, and reports you can hand a customer. It reads and recommends; a person approves. In private preview; taking names for a small design-partner group.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://clearfend.com/">
 <meta property="og:image" content="https://clearfend.com/og.png">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="ClearFend logo and the line: Know if you're secure. Fix what matters. Prove it.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ClearFend — A security program in a box for companies with no security team">
-<meta name="twitter:description" content="A security program in a box for companies with no security team. One fix list, and every figure labelled by how it is known. In private preview; taking design partners.">
+<meta name="twitter:description" content="A security program in a box for companies with no security team. One fix list, and every figure labelled by how it is known. In private preview; taking names for a small design-partner group.">
 <meta name="twitter:image:alt" content="ClearFend logo and the line: Know if you're secure. Fix what matters. Prove it.">
 <meta name="twitter:image" content="https://clearfend.com/og.png">
 <!-- Inlined so the page renders standalone; identical mark to favicon.svg in the repo. -->
@@ -36,7 +36,7 @@
   "@graph": [
     { "@type": "Organization", "@id": "https://clearfend.com/#org", "name": "ClearFend", "url": "https://clearfend.com/", "email": "admin@clearfend.com" },
     { "@type": "WebSite", "@id": "https://clearfend.com/#website", "name": "ClearFend", "url": "https://clearfend.com/", "publisher": { "@id": "https://clearfend.com/#org" } },
-    { "@type": "SoftwareApplication", "name": "ClearFend", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "url": "https://clearfend.com/", "description": "A security program in a box for companies with no security team: an outside-in check of public sites, a starting rulebook, vendor reviews by link, one fix list, a questionnaire answer sheet and a printable leadership summary. It reads and recommends; a person approves. In private preview; taking design partners." }
+    { "@type": "SoftwareApplication", "name": "ClearFend", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "url": "https://clearfend.com/", "description": "A security program in a box for companies with no security team: an outside-in check of public sites, a starting rulebook, vendor reviews by link, one fix list, a questionnaire answer sheet and a printable leadership summary. Automated checks; a person approves. It reads and recommends. In private preview; taking names for a small design-partner group." }
   ]
 }
 </script>
@@ -321,7 +321,7 @@ html.motion .agent .status .d{animation:blink 2.6s var(--ease) infinite}
 .claim .badge{font:700 10px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:6px 9px;border-radius:var(--pill);white-space:nowrap;border:1px solid transparent}
 .badge.observed{color:var(--low-text);background:rgba(56,217,160,.12);border-color:rgba(56,217,160,.3)}
 .badge.declared{color:var(--info-text);background:rgba(91,141,239,.12);border-color:rgba(91,141,239,.3)}
-.badge.sample{color:var(--faint);background:var(--s4);border-color:var(--border-2)}
+.badge.sample{color:var(--muted);background:var(--s4);border-color:var(--border-2)}
 .badge.unknown{color:var(--high-text);background:rgba(255,159,69,.12);border-color:rgba(255,159,69,.3)}
 .claim.warn{border-color:rgba(255,159,69,.3)}
 .hnote{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:var(--accent-weak);border:1px solid var(--accent-line);font-size:12.5px;color:var(--muted);line-height:1.5}
@@ -404,6 +404,7 @@ html.motion .agent .status .d{animation:blink 2.6s var(--ease) infinite}
 .dp-ask b{color:var(--text);font-weight:600}
 .tiers-head{font:700 var(--fs-xs)/1.3 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:40px 0 24px;display:flex;align-items:center;gap:12px}
 .tiers-head::after{content:'';flex:1;height:1px;background:var(--border)}
+.tiers-note{font-size:var(--fs-sm);color:var(--muted);line-height:1.6;margin:-10px 0 24px;max-width:80ch}
 .plan{display:inline-block;font:700 9.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--info-text);border:1px solid rgba(91,141,239,.4);background:rgba(91,141,239,.1);padding:4px 7px;border-radius:var(--pill);white-space:nowrap;vertical-align:1px;margin-left:3px}
 .tier li.later .ic{color:var(--info-text)}
 
@@ -506,7 +507,7 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
         <a href="#pricing">Pricing</a>
       </nav>
       <div class="nav-right">
-        <a class="btn primary" href="#waitlist" data-interest="design-partner" aria-label="Become a design partner"><span class="cta-l">Become a design partner</span><span class="cta-s">Apply</span></a>
+        <a class="btn primary" href="#waitlist" data-interest="design-partner" aria-label="Ask to be a design partner"><span class="cta-l">Ask to be a design partner</span><span class="cta-s">Ask</span></a>
         <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav">
           <svg class="ic bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <svg class="ic x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -523,11 +524,11 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
-          <span class="pill">Private preview &middot; taking design partners</span>
+          <span class="pill">Private preview &middot; taking names for design partners</span>
           <h1>A <span class="g">security program in a box</span> for companies with no security team.</h1>
-          <p class="lead">You don&rsquo;t have a security team &mdash; but you carry all the risk of one. ClearFend checks your public sites from the outside, gives you a starting rulebook for your industry, runs vendor reviews by link, and keeps <b>one list of what to fix</b>. Automated checks, and an AI assistant that drafts. <b>A person approves.</b></p>
+          <p class="lead">You don&rsquo;t have a security team &mdash; but you carry all the risk of one. ClearFend checks your public sites from the outside, gives you a starting rulebook for your industry, runs vendor reviews by link, and keeps <b>one list of what to fix</b>. Automated checks. <b>A person approves.</b></p>
           <div class="hero-cta">
-            <a class="btn primary lg" href="#waitlist" data-interest="design-partner">Become a design partner
+            <a class="btn primary lg" href="#waitlist" data-interest="design-partner">Ask to be a design partner
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="btn ghost lg" href="#today">See what works today</a>
@@ -604,8 +605,9 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
       <span class="k">What it can see today</span>
       <ul>
         <li>Your public sites, from the outside</li>
-        <li>A code repository you point it at</li>
-        <li>Alerts and AI-usage records your tools send to it</li>
+        <li>A public code repository you point it at</li>
+        <li>Alerts your tools send to it</li>
+        <li>AI-usage records, if you run a LiteLLM gateway or send traces (built against sample logs; not yet run against a live gateway)</li>
         <li>Your own answers, labelled as yours</li>
       </ul>
       <p class="notyet"><b>Not yet:</b> it does not connect to Microsoft 365, Google Workspace, Okta, your devices or your cloud. A Microsoft 365 reader is planned.</p>
@@ -624,7 +626,7 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
         <div class="pcard reveal">
           <span class="ic-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M12 8v4M12 16h.01"/></svg></span>
           <h3>Ransomware</h3>
-          <p>One phished password or one unpatched machine can lock up your files. ClearFend does not stop that; email security and endpoint protection do. It records whether you have them and puts the gaps on your fix list.</p>
+          <p>One phished password or one unpatched machine can lock up your files. ClearFend does not stop that; email security and endpoint protection do. It records your answer on whether you have them, labelled as yours, and puts the gaps on your fix list.</p>
         </div>
         <div class="pcard reveal d1">
           <span class="ic-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 013 3v1a4 4 0 014 4c0 6-4 10-7 12-3-2-7-6-7-12a4 4 0 014-4V5a3 3 0 013-3z"/></svg></span>
@@ -653,8 +655,8 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">What works today</span>
-        <h2>Six things you can use now, in private preview.</h2>
-        <p class="lead">Each of these is built today. A person starts each check, and a person approves what it produces. Anything that is not built is marked planned where it appears.</p>
+        <h2>Five things built today, and an AI assistant still in preview.</h2>
+        <p class="lead">The first five are built today, in private preview. A person starts each check and decides what to do with what it finds. Anything that is not built is marked planned where it appears.</p>
       </div>
       <div class="agrid">
         <div class="agent reveal">
@@ -664,12 +666,12 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
         </div>
         <div class="agent reveal d1">
           <div class="ah"><span class="ic-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4z"/><path d="M6 8v12h12V8M9 12h6M9 16h6"/></svg></span><div><div class="nm">Policy and controls baseline</div><div class="role">Your rulebook</div></div></div>
-          <p>A starting rulebook for your industry, to adopt or change. Eight industries. With it comes a set of common controls you can test and track, with two-person approval.</p>
+          <p>A starting rulebook for your industry, to adopt or change. With it comes a set of common controls you can test and track, with two-person approval.</p>
           <div class="status"><span class="d"></span> Works today &middot; your answers</div>
         </div>
         <div class="agent reveal d2">
-          <div class="ah"><span class="ic-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg></span><div><div class="nm">Vendor and AI-tool reviews</div><div class="role">By link</div></div></div>
-          <p>You send a link, the vendor answers, and you get a score for that vendor, the gaps and a decision to record. The companies behind your AI tools are reviewed the same way. Uploaded documents are scanned for malware.</p>
+          <div class="ah"><span class="ic-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg></span><div><div class="nm">Vendor reviews by link</div><div class="role">Your vendors answer</div></div></div>
+          <p>You send a link, the vendor answers, and you get a score for that vendor&rsquo;s answers, the gaps and a decision to record. Send the same link to the companies behind your AI tools; the questions include how they use AI. Uploaded documents are scanned for malware.</p>
           <div class="status"><span class="d"></span> Works today &middot; their answers</div>
         </div>
         <div class="agent reveal">
@@ -683,14 +685,14 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
           <div class="status"><span class="d"></span> Works today</div>
         </div>
         <div class="agent ai reveal d2">
-          <div class="ah"><span class="ic-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 014 4c1.7 0 3 1.3 3 3a3 3 0 010 6c0 1.7-1.3 3-3 3H8c-1.7 0-3-1.3-3-3a3 3 0 010-6c0-1.7 1.3-3 3-3a4 4 0 014-4z"/><path d="M9 11h.01M15 11h.01"/></svg></span><div><div class="nm">AI assistant</div><div class="role">Off unless you turn it on</div></div></div>
-          <p>When on, the assistant explains a finding, suggests an answer or drafts a fix. Its answers cite the evidence they used. It never acts. A person confirms.</p>
-          <div class="status" style="color:var(--ai-text)"><span class="d" style="background:var(--ai);box-shadow:0 0 8px rgba(245,178,61,.5)"></span> Private preview &middot; opt-in</div>
+          <div class="ah"><span class="ic-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 014 4c1.7 0 3 1.3 3 3a3 3 0 010 6c0 1.7-1.3 3-3 3H8c-1.7 0-3-1.3-3-3a3 3 0 010-6c0-1.7 1.3-3 3-3a4 4 0 014-4z"/><path d="M9 11h.01M15 11h.01"/></svg></span><div><div class="nm">AI assistant</div><div class="role">In preview &middot; off unless you turn it on</div></div></div>
+          <p>An AI assistant is in preview. Off unless you turn it on. When it is connected to a model, it explains a finding, suggests an answer or drafts a fix, and cites its evidence. It never acts.</p>
+          <div class="status" style="color:var(--ai-text)"><span class="d" style="background:var(--ai);box-shadow:0 0 8px rgba(245,178,61,.5)"></span> Planned &middot; in preview, off by default</div>
         </div>
       </div>
       <div class="orch reveal">
         <span class="ic-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/><circle cx="12" cy="12" r="3"/></svg></span>
-        <p><b>Automated checks, and an AI assistant that drafts. A person approves.</b> Findings come from fixed checks, not from the AI. The assistant explains and suggests; it has no tools and cannot change anything. ClearFend reads and recommends. It changes nothing in your systems.</p>
+        <p><b>Automated checks. A person approves.</b> Findings come from fixed checks, not from AI. The assistant in preview has no tools and cannot change anything. ClearFend reads and recommends. It changes nothing in your systems.</p>
       </div>
     </div>
   </section>
@@ -728,7 +730,7 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
           <span class="tag">Works today</span>
           <div class="oh"><span class="ic-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V9l6-5 6 5v12M10 21v-6h4v6"/></svg></span><span class="num mono">03</span></div>
           <h3>Vendors and new projects</h3>
-          <p class="what"><b>Vendor reviews: you send a link, the vendor answers, you get a score for that vendor, the gaps and a decision to record.</b> And a launch review for an in-house project: what data it holds, a checklist, the gaps, a go-live gate.</p>
+          <p class="what"><b>Vendor reviews: you send a link, the vendor answers, you get a score for that vendor&rsquo;s answers, the gaps and a decision to record.</b> And a launch review for an in-house project: what data it holds, a checklist, the gaps, a go-live gate.</p>
           <dl>
             <dt>You get</dt><dd><b>A decision on each vendor, written down,</b> with the documents they uploaded scanned for malware.</dd>
             <dt>Not yet</dt><dd>Emails to your vendors. You copy the link and send it yourself. Launch reviews are filled in by hand; nothing is wired into your release process.</dd>
@@ -738,10 +740,10 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
           <span class="tag">Works today</span>
           <div class="oh"><span class="ic-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H6a2 2 0 00-2 2v13a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 13l2 2 4-4"/></svg></span><span class="num mono">04</span></div>
           <h3>AI tools and code</h3>
-          <p class="what"><b>A register of the AI tools and agents you use, and what each can reach.</b> A pattern check of a repository for common mistakes and leaked keys, run when you ask. It also finds AI libraries, MCP configurations and AI keys in the repositories you scan.</p>
+          <p class="what"><b>A register of the AI tools and agents you use, and what each can reach.</b> A pattern check of a public code repository for common mistakes and leaked keys, run when you ask. It also finds AI libraries, MCP configurations and AI keys in the repositories you scan.</p>
           <dl>
             <dt>You get</dt><dd><b>A list of what is in use and what to fix.</b> Leaked keys are masked before anyone sees them.</dd>
-            <dt>Not yet</dt><dd>It works on a public repository by address, when you ask; there is no check on each code change. It writes the block list for AI tools; your own gateway applies it. It is pattern matching, not an AI review of your code.</dd>
+            <dt>Not yet</dt><dd>Private repositories, or a check on each code change. Today it works on a public repository by address, when you ask. It writes the block list for AI tools; your own gateway applies it. It is pattern matching, not an AI review of your code.</dd>
           </dl>
         </div>
       </div>
@@ -786,7 +788,7 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
             </div>
             <div class="hitem reveal d2">
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M15 15l2 2 4-4"/></svg>
-              <div><b>Checks find. The assistant drafts. A person approves.</b><span>Findings come from fixed checks. AI features are off unless you turn them on for your workspace, and the assistant never acts.</span></div>
+              <div><b>Checks find. A person approves.</b><span>Findings come from fixed checks. The AI assistant is in preview and off unless you turn it on for your workspace, and it never acts.</span></div>
             </div>
           </div>
         </div>
@@ -828,14 +830,14 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">How it starts</span>
-        <h2>A 60-minute setup, then week by week.</h2>
-        <p class="lead">This is the design-partner program, step by step. You cannot sign up on your own yet: we set up your workspace with you.</p>
+        <h2>A guided setup, then week by week.</h2>
+        <p class="lead">This is how the planned design-partner program would run, step by step. It starts once our production environment is ready. There is no self sign-up: we set up your workspace with you.</p>
       </div>
       <div class="steps">
         <div class="step reveal">
-          <div class="k">01 <span class="t">&mdash; 60 minutes</span></div>
+          <div class="k">01 <span class="t">&mdash; setup</span></div>
           <h3>We set up your workspace with you</h3>
-          <p>A guided 60-minute session. Tell us who needs access and we add them. You bring your real domains, one repository and a vendor list.</p>
+          <p>A short guided setup session. Tell us who needs access and we add them. You bring your real domains, one public code repository and a vendor list.</p>
         </div>
         <div class="step reveal d1">
           <div class="k">02 <span class="t">&mdash; week 1</span></div>
@@ -845,7 +847,7 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
         <div class="step reveal d2">
           <div class="k">03 <span class="t">&mdash; weeks 2 to 4</span></div>
           <h3>Vendors, AI tools and code</h3>
-          <p>Vendor reviews by link. A register of the AI tools and agents you use. A check of one code repository. A risk register that fills as you go. The outside-in check repeated each week, with a note of what changed.</p>
+          <p>Vendor reviews by link. A register of the AI tools and agents you use. A check of one public code repository. A risk register that fills as you go. The outside-in check repeated each week, with a note of what changed.</p>
         </div>
         <div class="step reveal d3">
           <div class="k">04 <span class="t">&mdash; by day 90</span></div>
@@ -855,7 +857,7 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
       </div>
       <span class="hour-badge reveal">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        Setup takes one guided <span class="mono">60-minute</span> session. Closing the gaps takes longer.
+        Setup is one short guided session. Closing the gaps takes longer.
       </span>
     </div>
   </section>
@@ -867,23 +869,23 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
         <div>
           <span class="eyebrow">For fractional CISOs and security consultancies</span>
           <h2 style="margin-top:14px">A new client&rsquo;s baseline in a day.</h2>
-          <p class="lead">You already have the clients and their trust. ClearFend does the first-session legwork, and you stay the adviser. It is no substitute for you, or for your client&rsquo;s auditor.</p>
+          <p class="lead">You already have the clients and their trust. ClearFend does the first-session legwork, and you stay the adviser. It is no substitute for you, or for your client&rsquo;s auditor. Today this runs only in the private preview, with sample data; client workspaces open with the planned design-partner program.</p>
         </div>
         <div class="advlist">
           <div class="rc reveal">
             <span class="ic-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
             <div class="t"><b>A separate workspace per client</b><span>Each client&rsquo;s data is kept apart from every other client&rsquo;s.</span></div>
-            <div class="was">today</div>
+            <div class="was">in preview</div>
           </div>
           <div class="rc reveal d1">
             <span class="ic-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <div class="t"><b>What the first session produces</b><span>An outside-in report on the client&rsquo;s public sites, an industry rulebook to adopt, vendor reviews sent by link, a register of AI tools, and a printable leadership summary.</span></div>
-            <div class="was">today</div>
+            <div class="t"><b>What the first session starts</b><span>An outside-in report on the client&rsquo;s public sites, an industry rulebook to adopt, vendor review links ready to send, and the start of a register of the client&rsquo;s AI tools. A printable leadership summary follows as answers come in.</span></div>
+            <div class="was">in preview</div>
           </div>
           <div class="rc reveal d2">
             <span class="ic-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>
-            <div class="t"><b>You approve; it drafts</b><span>The product reads and recommends. You decide what goes to the client, and the record shows who approved it.</span></div>
-            <div class="was">today</div>
+            <div class="t"><b>You approve; it drafts</b><span>The product reads and recommends. You decide what goes to the client, and the product records the approval.</span></div>
+            <div class="was">in preview</div>
           </div>
         </div>
       </div>
@@ -896,19 +898,19 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
       <div class="sec-head center">
         <span class="eyebrow">Pricing</span>
         <h2>Flat per company. Not per seat.</h2>
-        <p class="lead">We are pre-launch. The way in today is the design-partner program. The list prices below it are flat per company, by headcount band.</p>
+        <p class="lead">We are pre-launch. The first way in will be the design-partner program. The list prices below it are flat per company, by headcount band.</p>
       </div>
 
-      <!-- Design-partner program: the main call to action. States only what the
-           offer page states (build/g1/05-design-partner-offer.md). -->
+      <!-- Design-partner program: planned, not open. -->
       <div class="dp reveal" id="design-partner">
-        <span class="badge-pop">Open now &middot; a small number of places</span>
+        <span class="badge-pop">Planned &middot; register interest</span>
         <div class="dp-main">
           <h3>Design-partner program</h3>
-          <div class="price"><span class="amt mono">$1,500</span><span class="per">per company<br>for 90 days</span></div>
-          <p class="sum">One workspace for your company. One invoice, paid at the start. You get the product early and a direct line to the founder. We get your honest feedback.</p>
-          <p class="sum"><b>For advisers:</b> the same for each client workspace, each kept separate. The adviser price is not decided yet; ask us.</p>
-          <a class="btn primary" href="#waitlist" data-interest="design-partner">Ask for a place
+          <div class="price"><span class="amt mono">$1,500</span><span class="per">per company<br>for 90 days &middot; planned</span></div>
+          <p class="sum">We plan a 90-day design-partner program at $1,500 per company. It starts once our production environment is ready. We are taking names for a small design-partner group. Tell us about your company, and we will tell you when it opens.</p>
+          <p class="sum">One workspace for your company. You get the product early and a direct line to the founder. We get your honest feedback.</p>
+          <p class="sum"><b>Advisers:</b> ask us.</p>
+          <a class="btn primary" href="#waitlist" data-interest="design-partner">Register interest
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -916,7 +918,7 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
           <div>
             <p class="k">Week 1</p>
             <ul>
-              <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span>A guided 60-minute setup. We create your workspace with you.</span></li>
+              <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span>A short guided setup. We create your workspace with you.</span></li>
               <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span>An outside-in check of your public sites, and a report of what it found.</span></li>
               <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span>A starting set of security rules for your industry.</span></li>
               <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span>One ranked list of what to fix first.</span></li>
@@ -927,7 +929,7 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
             <ul>
               <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span>Vendor reviews: you send a link, the vendor answers.</span></li>
               <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span>A register of the AI tools and agents you use, and what they can reach.</span></li>
-              <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span>A check of one code repository for leaked keys, common mistakes and AI tools in use.</span></li>
+              <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span>A check of one public code repository for leaked keys, common mistakes and AI tools in use.</span></li>
               <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span>A risk register that fills as you go.</span></li>
               <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span>Deeper testing of sites you own, once you sign the testing authorization letter.</span></li>
               <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span>The outside-in check repeated each week, with a note of what changed.</span></li>
@@ -943,13 +945,11 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
             </ul>
           </div>
         </div>
-        <p class="dp-ask"><b>What we ask:</b> your real domains, one repository and a vendor list. A 30-minute call each week. A yes or no on continuing by day 75. A reference, if you are satisfied.</p>
+        <p class="dp-ask"><b>What we will ask:</b> your real domains, one public repository (or one you can make public for the check) and a vendor list. A 30-minute call each week. A yes or no on continuing by day 75. A reference, if you are satisfied.</p>
       </div>
 
       <p class="tiers-head">List prices</p>
-      <!-- PRICES: kept exactly as shown before this change, by founder decision of
-           2026-12-07. Only the feature bullets changed: each is true today or
-           carries a "Planned" mark. -->
+      <p class="tiers-note">Vendor reviews by link, the AI register, the questionnaire answer sheet and the leadership summary are built today. Which plans include them is not decided yet; ask us.</p>
       <div class="tiers">
         <div class="tier reveal">
           <div class="tn">Starter</div>
@@ -957,9 +957,9 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
           <div class="price"><span class="from">from</span><span class="amt mono">$600</span><span class="per">/ mo, per company<br>billed annually</span></div>
           <ul>
             <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span><b>Rulebook and controls baseline</b> &mdash; based on your answers</span></li>
-            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span><b>Code check</b> of a repository &mdash; patterns and leaked keys, run when you ask</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span><b>Code check</b> of a public repository &mdash; patterns and leaked keys, run when you ask</span></li>
             <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span>One fix list, risk register and audit trail</span></li>
-            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span><b>AI assistant</b> that explains and drafts &mdash; off unless you turn it on</span></li>
+            <li class="later"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span><b>AI assistant</b> that explains and drafts &mdash; off unless you turn it on <span class="plan">Preview</span></span></li>
             <li class="later"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span>A first score based on your answers <span class="plan">Planned</span></span></li>
           </ul>
           <a class="btn ghost full" href="#waitlist" data-interest="waitlist">Join the waitlist</a>
@@ -984,7 +984,7 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
           <div class="price"><span class="from">from</span><span class="amt mono">$3,500</span><span class="per">/ mo, per company<br>billed annually</span></div>
           <ul>
             <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span><b>Everything in Growth</b>, for a larger company</span></li>
-            <li class="later"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span>Single sign-on <span class="plan">Planned</span></span></li>
+            <li class="later"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span>No features of its own yet; the price follows headcount</span></li>
           </ul>
           <a class="btn ghost full" href="#waitlist" data-interest="waitlist">Talk to us</a>
         </div>
@@ -994,8 +994,8 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
       </div>
       <div class="partner reveal">
         <span class="ic-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0M17 5a3 3 0 010 6M21 20a6 6 0 00-4-5.7"/></svg></span>
-        <div><h3>For fractional CISOs and consultancies</h3><p>A separate workspace per client, and a new client&rsquo;s baseline in a day. The price for advisers is not decided yet; ask us.</p></div>
-        <a class="btn ghost" href="#waitlist" data-interest="design-partner-adviser">Ask about an adviser place</a>
+        <div><h3>For fractional CISOs and consultancies</h3><p>A separate workspace per client, and a new client&rsquo;s baseline in a day. Advisers: ask us.</p></div>
+        <a class="btn ghost" href="#waitlist" data-interest="design-partner-adviser">Ask us as an adviser</a>
       </div>
     </div>
   </section>
@@ -1011,13 +1011,13 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
         </div>
         <div class="faq-list">
           <details class="q"><summary>Do you change anything in our environment?</summary><div class="a">No. ClearFend <b>reads and recommends. It changes nothing in your systems.</b> The passive outside-in check reads what any visitor to your public site can reach. Deeper tests run only on sites you prove you own, with a second person&rsquo;s approval.</div></details>
-          <details class="q"><summary>What can it see today?</summary><div class="a">Three things: your public sites from the outside, a code repository you point it at, and the alerts and AI-usage records your tools send to it. Everything else is based on your own answers, and labelled that way. It does <b>not yet</b> connect to Microsoft 365, Google Workspace, Okta, your devices or your cloud. A Microsoft 365 reader is planned.</div></details>
+          <details class="q"><summary>What can it see today?</summary><div class="a">Three things: your public sites from the outside, a public code repository you point it at, and the alerts and AI-usage records your tools send to it (AI-usage records only if you run a LiteLLM gateway or send traces; built against sample logs; not yet run against a live gateway). Everything else is based on your own answers, and labelled that way. It does <b>not yet</b> connect to Microsoft 365, Google Workspace, Okta, your devices or your cloud. A Microsoft 365 reader is planned.</div></details>
           <details class="q"><summary>Is there a security score?</summary><div class="a">Not yet for a new workspace. Today you get a ranked fix list and a risk register from day one. A first score based on your answers is <b>planned</b>. The figures in the panels on this page are sample data, and labelled that way.</div></details>
-          <details class="q"><summary>How does the AI part work?</summary><div class="a">AI features are <b>off unless you turn them on</b> for your workspace. When on, the assistant explains a finding, suggests an answer or drafts a fix, and its answers cite the evidence they used. It never acts. A person confirms.</div></details>
+          <details class="q"><summary>How does the AI part work?</summary><div class="a">An AI assistant is <b>in preview</b>, and AI features are <b>off unless you turn them on</b> for your workspace. When it is connected to a model, the assistant explains a finding, suggests an answer or drafts a fix, and cites its evidence. It never acts. A person confirms. Findings come from fixed checks, not from AI.</div></details>
           <details class="q"><summary>Does this make us certified?</summary><div class="a">No. ClearFend is <b>not an auditor</b> and issues no certificate. It gives you a set of common controls you can test and track, and a record of who did what. A certificate comes from an accredited auditor, not from us.</div></details>
-          <details class="q"><summary>We have no security person. Can we run this?</summary><div class="a">That is who it is for. You stay in charge; it does the legwork and keeps the list. We set up your workspace with you in a 60-minute session, and during the design-partner program you have a 30-minute call with us each week.</div></details>
+          <details class="q"><summary>We have no security person. Can we run this?</summary><div class="a">That is who it is for. You stay in charge; it does the legwork and keeps the list. In the planned design-partner program we set up your workspace with you in a short guided session, and you have a 30-minute call with us each week.</div></details>
           <details class="q"><summary>What does ClearFend not do?</summary><div class="a">It is <a href="#not">not antivirus, email security, a firewall, a monitoring service or an auditor</a>. It does not detect attacks: your own tools send their alerts to it. It tests what a visitor can reach without signing in, not what sits behind your login. And no test can find everything.</div></details>
-          <details class="q"><summary>Is it available today?</summary><div class="a">ClearFend is in <b>private preview</b>, and we are taking a small number of design partners. The preview runs on a development environment; there is no production environment and no outside audit yet. The <a href="trust.html">trust page</a> says what is in place and what is planned. We claim no customers or results on this page.</div></details>
+          <details class="q"><summary>Is it available today?</summary><div class="a">ClearFend is in <b>private preview</b>. We are taking names for a small design-partner group, which starts once our production environment is ready. The preview runs on a development environment and holds sample data only; real customer data will not go into it. There is no production environment and no outside audit yet. The <a href="trust.html">trust page</a> says what is in place and what is planned. We claim no customers or results on this page.</div></details>
         </div>
       </div>
     </div>
@@ -1027,9 +1027,9 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
   <section id="waitlist" class="final">
     <div class="wrap">
       <div class="card">
-        <span class="pill" style="margin:0 auto">Private preview &middot; taking design partners</span>
+        <span class="pill" style="margin:0 auto">Private preview &middot; taking names for design partners</span>
         <h2>Know where you stand, with a short fix list and a report you can hand a customer.</h2>
-        <p class="sub">Ask for a place on the design-partner program, or join the waitlist. Tell us where to reach you.</p>
+        <p class="sub">We are taking names for a small design-partner group. Tell us about your company, or join the waitlist, and we will tell you when places open.</p>
 
         <div class="wl">
           <!-- Posts JSON to the first-party waitlist service (same endpoint, field
@@ -1040,22 +1040,24 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
               <div class="fld wide"><label for="cm-email">Work email <span class="req" aria-hidden="true">*</span></label><input id="cm-email" name="email" type="email" autocomplete="email" required aria-describedby="cm-email-err"><p class="err" id="cm-email-err" role="alert"></p></div>
               <div class="fld wide"><label for="cm-interest">I&rsquo;m asking about</label>
                 <select id="cm-interest" name="interest">
-                  <option value="design-partner" selected>Design-partner place: my company</option>
-                  <option value="design-partner-adviser">Design-partner place: adviser</option>
+                  <option value="design-partner" selected>Design partner: my company</option>
+                  <option value="design-partner-adviser">Design partner: adviser</option>
                   <option value="waitlist">The waitlist only</option>
                 </select></div>
-              <div class="fld"><label for="cm-size">Company size</label>
+              <div class="fld"><label for="cm-size">Company size <span class="opt">(optional)</span></label>
                 <select id="cm-size" name="company_size">
+                  <option value="" selected>Choose&hellip;</option>
                   <option>Under 25 people</option>
-                  <option selected>25&ndash;100 people</option>
+                  <option>25&ndash;100 people</option>
                   <option>101&ndash;250 people</option>
                   <option>251&ndash;500 people</option>
                   <option>Over 500 people</option>
                 </select></div>
-              <div class="fld"><label for="cm-timeline">When do you want to start?</label>
+              <div class="fld"><label for="cm-timeline">When do you want to start? <span class="opt">(optional)</span></label>
                 <select id="cm-timeline" name="timeline">
+                  <option value="" selected>Choose&hellip;</option>
                   <option>As soon as possible</option>
-                  <option selected>Within a month</option>
+                  <option>Within a month</option>
                   <option>1&ndash;3 months</option>
                   <option>3+ months</option>
                   <option>Just exploring for now</option>
@@ -1063,12 +1065,12 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
               <div class="fld wide"><label for="cm-trigger">What&rsquo;s driving this? <span class="opt">(optional)</span></label>
                 <select id="cm-trigger" name="trigger">
                   <option value="">Choose one&hellip;</option>
-                  <option>A customer sent a security questionnaire</option>
-                  <option>A customer or insurer is asking about our security</option>
-                  <option>The board asked &ldquo;are we OK?&rdquo;</option>
-                  <option>We want a register of our AI tools and agents</option>
-                  <option>I advise clients and want a faster baseline</option>
-                  <option>We want to know where we stand</option>
+                  <option>A security questionnaire</option>
+                  <option>A customer or insurer asked</option>
+                  <option>Our board asked</option>
+                  <option>A register of our AI tools</option>
+                  <option>A faster client baseline</option>
+                  <option>Knowing where we stand</option>
                 </select></div>
               <div class="wl-actions"><p class="form-note"><span class="req" aria-hidden="true">*</span> Required.</p><button class="btn primary lg" id="cm-submit" type="submit">Send</button></div>
             </form>
@@ -1084,7 +1086,7 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
             <button class="txt-link" type="button" data-edit style="background:none;border:0;color:var(--accent-text);cursor:pointer;padding:0">Edit details</button>
           </div>
           <p class="wl-nojs">This form needs JavaScript. Without it, email <a href="mailto:admin@clearfend.com?subject=ClearFend%20design-partner%20program">admin@clearfend.com</a> and we will reply.</p>
-          <p class="wl-privacy">We use these details only to reply to you about ClearFend, and nothing else. To have them deleted, email <a href="mailto:admin@clearfend.com?subject=Delete%20my%20details">admin@clearfend.com</a>.</p>
+          <p class="wl-privacy">We keep these details on Microsoft Azure until you ask us to delete them, and use them only to reply to you about ClearFend. To have them deleted, email <a href="mailto:admin@clearfend.com?subject=Delete%20my%20details">admin@clearfend.com</a>.</p>
         </div>
       </div>
     </div>
@@ -1118,7 +1120,7 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
         <ul>
           <li><a href="#design-partner">Design-partner program</a></li>
           <li><a href="#partners">For advisers</a></li>
-          <li><a href="#waitlist">Ask for a place</a></li>
+          <li><a href="#waitlist">Register interest</a></li>
           <li><a href="#faq">Questions</a></li>
         </ul>
       </div>
@@ -1223,8 +1225,8 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
   var form = $('contact-form'), formView = $('wl-form'), doneView = $('wl-done');
   if(!form || !formView || !doneView) return;
   var MODES = {
-    'design-partner': { subject:'ClearFend design-partner program', intro:'We would like a place on the design-partner program, for one company.', done:'Thanks — we have your details. We’ll reply about the design-partner program.' },
-    'design-partner-adviser': { subject:'ClearFend design-partner program (adviser)', intro:'We would like an adviser place on the design-partner program.', done:'Thanks — we have your details. We’ll reply about the adviser place on the design-partner program.' },
+    'design-partner': { subject:'ClearFend design-partner program', intro:'Please tell us when the design-partner program opens. We would like to be considered, for one company.', done:'Thanks — we have your details. We’ll tell you when the design-partner program opens.' },
+    'design-partner-adviser': { subject:'ClearFend design-partner program (adviser)', intro:'I advise clients. Please tell me when the design-partner program opens, and what it would mean for advisers.', done:'Thanks — we have your details. We’ll reply about the design-partner program for advisers.' },
     'waitlist': { subject:'ClearFend waitlist', intro:'Please add me to the ClearFend waitlist.', done:'You’re on the waitlist — we’ll be in touch as places open in the private preview.' }
   };
   var text = '', subject = '';
@@ -1238,8 +1240,8 @@ html.motion .reveal.d3{transition-delay:.18s} html.motion .reveal.d4{transition-
     var trig = $('cm-trigger').value;
     text = 'Hi ClearFend,\n\n' + md.intro + '\n\n' +
       'Work email: ' + email.value.trim() + '\n' +
-      'Company size: ' + $('cm-size').value + '\n' +
-      'When looking to start: ' + $('cm-timeline').value + '\n' +
+      'Company size: ' + ($('cm-size').value || 'Not specified') + '\n' +
+      'When looking to start: ' + ($('cm-timeline').value || 'Not specified') + '\n' +
       'What\'s driving this: ' + (trig || 'Not specified') + '\n';
     var href = CF.compose(subject, text);
     composedPre.textContent = 'To: ' + CF.TO + '\nSubject: ' + subject + '\n\n' + text;
