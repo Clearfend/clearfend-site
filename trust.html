@@ -174,7 +174,7 @@ footer{border-top:1px solid var(--border);background:var(--s1);padding:36px 0 30
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span><b>No production environment yet.</b> The development environment is the only one. Several of the gaps listed below wait on it.</span></li>
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span><b>No outside audit, and no certification.</b> Nobody outside ClearFend has audited or tested the service. We hold no security certification and claim none.</span></li>
         </ul>
-        <p class="when">Last checked against the security model on 7 December 2026. We will change this page when any of these facts change.</p>
+        <p class="when">Last checked against the security model on 7 December 2026; the section on keeping customers&rsquo; data apart was corrected on 28 December 2026. We will change this page when any of these facts change.</p>
       </div>
     </div>
   </section>
@@ -193,13 +193,14 @@ footer{border-top:1px solid var(--border);background:var(--s1);padding:36px 0 30
         <div class="item">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
           <div><h3>That fence is tested on every build</h3>
-          <p>Automated tests try to read and change one customer&rsquo;s records while signed in as another, across each part of the product, and try to forge the step that sets which customer a request belongs to. These tests run on every build, on the build system&rsquo;s own database rather than on the preview&rsquo;s.</p></div>
+          <p>Automated tests try to read and change one customer&rsquo;s records while signed in as another, across each part of the product, and try to forge the step that sets which customer a request belongs to. These tests run on every build, on the build system&rsquo;s own database rather than on the preview&rsquo;s.</p>
+          <p class="limit"><b>Limit:</b> these tests do not yet catch the gap described next.</p></div>
         </div>
         <div class="item">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
           <div><h3>The application cannot switch the fence off</h3>
           <p>The application reaches the database through one account, and that account has no power to bypass the rules above. The database accepts connections only from a private network.</p>
-          <p class="limit"><b>Limit:</b> on the managed database the preview uses, one of our two safeguards on choosing the customer for a request is weaker. See &ldquo;planned&rdquo; below.</p></div>
+          <p class="limit"><b>Limit:</b> the rules trust a setting that names the customer, and the application&rsquo;s own database account is able to change that setting. So a flaw in the application itself could reach another customer&rsquo;s rows. A change that makes the database check a sealed value instead is written and is not in place yet. Separately, on the managed database the preview uses, one of our two safeguards on choosing the customer for a request is weaker. See &ldquo;planned&rdquo; below.</p></div>
         </div>
         <div class="item">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
@@ -302,6 +303,11 @@ footer{border-top:1px solid var(--border);background:var(--s1);padding:36px 0 30
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           <div><h3>Rate limits for each customer</h3>
           <p>Planned. Today most limits are set per caller, not per customer. Vendor links and alert intake already have their own.</p></div>
+        </div>
+        <div class="item later">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><h3>A sealed check on which customer a request belongs to</h3>
+          <p>Written, not in place. Today the database rules trust a setting the application&rsquo;s own account can change. Until the sealed check is live, the fence between customers depends on the application having no flaw of its own. No real customer data will be held before it is.</p></div>
         </div>
         <div class="item later">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
