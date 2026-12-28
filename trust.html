@@ -192,15 +192,15 @@ footer{border-top:1px solid var(--border);background:var(--s1);padding:36px 0 30
         </div>
         <div class="item">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          <div><h3>That fence is tested on every build</h3>
-          <p>Automated tests try to read and change one customer&rsquo;s records while signed in as another, across each part of the product, and try to forge the step that sets which customer a request belongs to. These tests run on every build, on the build system&rsquo;s own database rather than on the preview&rsquo;s.</p>
-          <p class="limit"><b>Limit:</b> these tests do not yet catch the gap described next.</p></div>
+          <div><h3>That fence has automated tests</h3>
+          <p>Automated tests try to read and change one customer&rsquo;s records while signed in as another, across each part of the product. These tests run on every build, on the build system&rsquo;s own database rather than on the preview&rsquo;s.</p>
+          <p class="limit"><b>Limit:</b> nobody outside ClearFend has checked these tests, and they do not cover the known gap listed under &ldquo;planned&rdquo; below.</p></div>
         </div>
         <div class="item">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          <div><h3>The application cannot switch the fence off</h3>
-          <p>The application reaches the database through one account, and that account has no power to bypass the rules above. The database accepts connections only from a private network.</p>
-          <p class="limit"><b>Limit:</b> the rules trust a setting that names the customer, and the application&rsquo;s own database account is able to change that setting. So a flaw in the application itself could reach another customer&rsquo;s rows. A change that makes the database check a sealed value instead is written and is not in place yet. Separately, on the managed database the preview uses, one of our two safeguards on choosing the customer for a request is weaker. See &ldquo;planned&rdquo; below.</p></div>
+          <div><h3>The application uses one limited database account</h3>
+          <p>The application reaches the database through one account that is not an administrator. The database accepts connections only from a private network.</p>
+          <p class="limit"><b>Limit:</b> this separation has not been independently tested, and one known gap in it is being closed before any customer data is held. Separately, on the managed database the preview uses, one of our safeguards is weaker. See &ldquo;planned&rdquo; below.</p></div>
         </div>
         <div class="item">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
@@ -306,8 +306,8 @@ footer{border-top:1px solid var(--border);background:var(--s1);padding:36px 0 30
         </div>
         <div class="item later">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <div><h3>A sealed check on which customer a request belongs to</h3>
-          <p>Written, not in place. Today the database rules trust a setting the application&rsquo;s own account can change. Until the sealed check is live, the fence between customers depends on the application having no flaw of its own. No real customer data will be held before it is.</p></div>
+          <div><h3>Closing a known gap in how customers&rsquo; data is kept apart</h3>
+          <p>In progress. One known gap in this separation is being closed. No real customer data will be held until it is closed and the separation has been tested again.</p></div>
         </div>
         <div class="item later">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
